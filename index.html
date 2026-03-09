@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Día del Cono Gratis 2026 – Material por Tienda</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --dq-purple: #7B2FBE;
+    --dq-purple-dark: #5a1a96;
+    --dq-purple-light: #f2eafa;
+    --dq-magenta: #E91E8C;
+    --warm-bg: #FAF5FF;
+    --card-bg: #FFFFFF;
+    --text-dark: #1a0a2e;
+    --text-mid: #5a4a7a;
+    --text-light: #9988bb;
+    --accent-gold: #FFB800;
+    --success: #00A36C;
+    --border: #e2d6f0;
+    --shadow: 0 4px 24px rgba(123,47,190,0.10);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Nunito Sans', sans-serif; background: var(--warm-bg); color: var(--text-dark); min-height: 100vh; }
+
+  .hero {
+    background: linear-gradient(145deg, #4A1080 0%, #7B2FBE 45%, #9B3FD4 70%, #C0449A 100%);
+    padding: 36px 20px 48px; text-align: center; position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 75% 15%, rgba(255,184,0,0.22) 0%, transparent 55%),
+                radial-gradient(ellipse at 15% 85%, rgba(233,30,140,0.18) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(255,255,255,0.04) 0%, transparent 70%);
+  }
+  .hero-logo { display: inline-flex; align-items: center; gap: 10px; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); border-radius: 50px; padding: 8px 20px; margin-bottom: 20px; backdrop-filter: blur(10px); position: relative; }
+  .hero-logo span { font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 18px; color: white; letter-spacing: 1px; }
+  .dq-badge { background: white; color: var(--dq-purple); font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 15px; padding: 3px 10px; border-radius: 6px; display: flex; align-items: center; justify-content: center; }
+  .hero h1 { font-family: 'Nunito', sans-serif; font-weight: 900; font-size: clamp(26px, 5vw, 42px); color: white; line-height: 1.15; position: relative; text-shadow: 0 2px 16px rgba(0,0,0,0.25); }
+  .hero h1 em { font-style: normal; color: var(--accent-gold); }
+  .hero-date { display: inline-block; margin-top: 12px; background: var(--dq-magenta); color: white; font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 14px; padding: 6px 18px; border-radius: 50px; position: relative; box-shadow: 0 4px 16px rgba(233,30,140,0.4); }
+  .hero-sub { margin-top: 14px; color: rgba(255,255,255,0.8); font-size: 14px; position: relative; }
+
+  .container { max-width: 780px; margin: 0 auto; padding: 0 16px 60px; }
+
+  .steps-bar { display: flex; align-items: center; justify-content: center; padding: 20px 0 4px; }
+  .step { display: flex; flex-direction: column; align-items: center; gap: 4px; flex: 1; max-width: 160px; }
+  .step-num { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 14px; transition: all 0.3s; }
+  .step-label { font-size: 11px; color: var(--text-light); font-weight: 600; text-align: center; }
+  .step.active .step-num { background: var(--dq-purple); color: white; box-shadow: 0 0 0 4px rgba(123,47,190,0.18); }
+  .step.done .step-num { background: var(--success); color: white; }
+  .step.pending .step-num { background: #e2d6f0; color: var(--text-light); }
+  .step-line { flex: 1; height: 2px; background: #e2d6f0; max-width: 60px; transition: background 0.4s; }
+  .step-line.done { background: var(--success); }
+
+  .card { background: var(--card-bg); border-radius: 20px; padding: 28px; margin-top: 20px; box-shadow: var(--shadow); border: 1px solid var(--border); animation: fadeUp 0.4s ease both; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  .card-title { font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 17px; color: var(--dq-purple); margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
+  .card-desc { font-size: 13.5px; color: var(--text-mid); line-height: 1.5; margin-bottom: 20px; }
+
+  .tiendas-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+  .tienda-btn { border: 2px solid var(--border); border-radius: 12px; padding: 14px 10px; text-align: center; cursor: pointer; transition: all 0.2s; background: white; font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 13px; color: var(--text-dark); }
+  .tienda-btn:hover { border-color: var(--dq-purple); background: var(--dq-purple-light); }
+  .tienda-btn.selected { border-color: var(--dq-purple); background: var(--dq-purple); color: white; box-shadow: 0 4px 14px rgba(123,47,190,0.3); transform: translateY(-1px); }
+  .tienda-btn .store-icon { font-size: 22px; display: block; margin-bottom: 6px; }
+
+  .material-section { margin-top: 4px; }
+  .mat-category { display: flex; align-items: center; gap: 8px; font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: var(--text-light); margin: 20px 0 10px; }
+  .mat-category::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+  .mat-row { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 12px; margin-bottom: 8px; border: 1.5px solid var(--border); }
+  .mat-row:hover { border-color: #c9b8e8; }
+  .mat-name { font-weight: 700; font-size: 14px; color: var(--text-dark); display: flex; align-items: center; gap: 8px; }
+  .mat-detail { font-size: 12px; color: var(--text-light); margin-top: 2px; }
+  .mat-qty { background: var(--dq-purple); color: white; font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 20px; width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 3px 10px rgba(123,47,190,0.3); }
+  .mat-qty.qty-many { font-size: 14px; }
+
+  /* Pickup assigned cards */
+  .pickup-box { border-radius: 16px; padding: 22px 20px; margin-top: 4px; display: flex; align-items: center; gap: 18px; }
+  .pickup-box.type-faja, .pickup-box.type-estadio { border: 2px solid var(--dq-purple); background: var(--dq-purple-light); }
+  .pickup-box.type-paqueteria { border: 2px solid #0070CC; background: #EEF6FF; }
+  .pickup-box .pb-icon { font-size: 38px; flex-shrink: 0; }
+  .pickup-box .pb-badge { display: inline-block; color: white; font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 11px; padding: 3px 10px; border-radius: 50px; margin-bottom: 6px; }
+  .pickup-box.type-faja .pb-badge, .pickup-box.type-estadio .pb-badge { background: var(--dq-purple); }
+  .pickup-box.type-paqueteria .pb-badge { background: #0070CC; }
+  .pickup-box .pb-name { font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 18px; }
+  .pickup-box.type-faja .pb-name, .pickup-box.type-estadio .pb-name { color: var(--dq-purple); }
+  .pickup-box.type-paqueteria .pb-name { color: #0070CC; }
+  .pickup-box .pb-detail { font-size: 13px; color: var(--text-mid); margin-top: 3px; line-height: 1.5; }
+
+  /* Confirm */
+  .confirm-info { background: #f8f4fe; border-radius: 14px; padding: 20px; margin-bottom: 20px; border: 1px solid var(--border); }
+  .confirm-info .ci-row { display: flex; justify-content: space-between; align-items: flex-start; padding: 8px 0; font-size: 13.5px; border-bottom: 1px solid var(--border); }
+  .confirm-info .ci-row:last-child { border-bottom: none; }
+  .confirm-info .ci-label { color: var(--text-light); font-weight: 600; }
+  .confirm-info .ci-value { font-weight: 700; color: var(--text-dark); text-align: right; max-width: 65%; }
+  .checkbox-confirm { display: flex; align-items: flex-start; gap: 12px; background: #FFF3CD; border: 1.5px solid var(--accent-gold); border-radius: 12px; padding: 16px; cursor: pointer; margin-bottom: 16px; }
+  .checkbox-confirm input[type=checkbox] { width: 22px; height: 22px; accent-color: var(--dq-purple); flex-shrink: 0; margin-top: 1px; cursor: pointer; }
+  .checkbox-confirm label { font-size: 13.5px; line-height: 1.5; color: var(--text-dark); font-weight: 600; cursor: pointer; }
+  .field-group { margin-bottom: 18px; }
+  .field-label { display: block; font-size: 12px; font-weight: 700; color: var(--text-mid); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
+  .field-input { width: 100%; padding: 12px 16px; border: 1.5px solid var(--border); border-radius: 10px; font-family: 'Nunito Sans', sans-serif; font-size: 14px; color: var(--text-dark); transition: border-color 0.2s; background: white; }
+  .field-input:focus { outline: none; border-color: var(--dq-purple); box-shadow: 0 0 0 3px rgba(123,47,190,0.10); }
+  textarea.field-input { resize: vertical; min-height: 90px; }
+
+  .btn-primary { width: 100%; padding: 16px; background: linear-gradient(135deg, var(--dq-purple) 0%, var(--dq-purple-dark) 100%); color: white; border: none; border-radius: 14px; font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 16px; cursor: pointer; transition: all 0.2s; box-shadow: 0 6px 20px rgba(123,47,190,0.35); }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 26px rgba(123,47,190,0.45); }
+  .btn-primary:disabled { background: #ccc; box-shadow: none; cursor: not-allowed; transform: none; }
+  .btn-secondary { width: 100%; padding: 12px; background: transparent; color: var(--dq-purple); border: 2px solid var(--dq-purple); border-radius: 14px; font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 14px; cursor: pointer; transition: all 0.2s; margin-top: 10px; }
+  .btn-secondary:hover { background: var(--dq-purple-light); }
+
+  .success-screen { text-align: center; padding: 20px 0; }
+  .success-anim { width: 80px; height: 80px; background: linear-gradient(135deg, var(--success), #00c47f); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 36px; margin: 0 auto 20px; box-shadow: 0 8px 28px rgba(0,163,108,0.3); animation: pop 0.5s cubic-bezier(0.175,0.885,0.32,1.275) both; }
+  @keyframes pop { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .success-screen h2 { font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 24px; color: var(--text-dark); margin-bottom: 10px; }
+  .success-screen p { font-size: 14px; color: var(--text-mid); line-height: 1.6; }
+  .success-ref { background: #f0fff8; border: 1.5px solid #b2edd8; border-radius: 12px; padding: 16px; margin: 20px 0; font-size: 13px; color: #00785a; font-weight: 700; line-height: 1.9; text-align: left; }
+
+  .page { display: none; }
+  .page.active { display: block; }
+  .notice { background: linear-gradient(135deg, #FFF3CD, #FFE69C); border-left: 4px solid var(--accent-gold); border-radius: 0 12px 12px 0; padding: 14px 18px; margin: 16px 0; font-size: 13px; color: #7A5500; font-weight: 600; line-height: 1.5; }
+
+  @media (max-width: 500px) {
+    .tiendas-grid { grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); }
+    .card { padding: 20px; }
+    .pickup-box { flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-logo">
+    <img class="dq-badge" src="data:image/png;base64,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" alt="DQ" style="height:36px;width:auto;">
+    <span>Dairy Queen</span>
+  </div>
+  <h1>Material <em>Día del Cono</em><br>Gratis 2026</h1>
+  <div class="hero-date">📅 19 de Marzo, 2026</div>
+  <p class="hero-sub">Confirmación de recepción de material por tienda</p>
+</div>
+
+<div class="container">
+  <div class="steps-bar">
+    <div class="step active" id="step1"><div class="step-num">1</div><div class="step-label">Tienda</div></div>
+    <div class="step-line" id="line1"></div>
+    <div class="step pending" id="step2"><div class="step-num">2</div><div class="step-label">Material</div></div>
+    <div class="step-line" id="line2"></div>
+    <div class="step pending" id="step3"><div class="step-num">3</div><div class="step-label">Recolección</div></div>
+    <div class="step-line" id="line3"></div>
+    <div class="step pending" id="step4"><div class="step-num">4</div><div class="step-label">Confirmar</div></div>
+  </div>
+
+  <!-- PAGE 1 -->
+  <div class="page active" id="page1">
+    <div class="card">
+      <div class="card-title"><span class="icon">🏪</span> Selecciona tu tienda</div>
+      <p class="card-desc">Elige la unidad que representas para consultar el material asignado.</p>
+      <div class="tiendas-grid">
+        <div class="tienda-btn" onclick="selectTienda(this,'Hidalgo')"><span class="store-icon">🍦</span>Hidalgo</div>
+        <div class="tienda-btn" onclick="selectTienda(this,'Universidad')"><span class="store-icon">🍦</span>Universidad</div>
+        <div class="tienda-btn" onclick="selectTienda(this,'Madero')"><span class="store-icon">🍦</span>Madero</div>
+        <div class="tienda-btn" onclick="selectTienda(this,'Altamira')"><span class="store-icon">🍦</span>Altamira</div>
+        <div class="tienda-btn" onclick="selectTienda(this,'Victoria')"><span class="store-icon">🍦</span>Victoria</div>
+        <div class="tienda-btn" onclick="selectTienda(this,'Ejercito')"><span class="store-icon">🍦</span>Ejército</div>
+        <div class="tienda-btn" onclick="selectTienda(this,'Altama')"><span class="store-icon">🍦</span>Altama</div>
+        <div class="tienda-btn" onclick="selectTienda(this,'Libertad')"><span class="store-icon">🍦</span>Libertad</div>
+        <div class="tienda-btn" onclick="selectTienda(this,'Norte')"><span class="store-icon">🍦</span>Norte</div>
+        <div class="tienda-btn" onclick="selectTienda(this,'Laguna')"><span class="store-icon">🍦</span>Laguna</div>
+        <div class="tienda-btn" onclick="selectTienda(this,'Centro')"><span class="store-icon">🍦</span>Centro</div>
+      </div>
+    </div>
+    <button class="btn-primary" onclick="goToPage(2)" id="btn1" disabled>Ver mi material asignado →</button>
+  </div>
+
+  <!-- PAGE 2 -->
+  <div class="page" id="page2">
+    <div class="notice">📋 Material asignado a la tienda <strong id="tienda-name-mat"></strong> para el<em>Día del Cono Gratis 2026</em>. Revisa cuidadosamente cada pieza.</div>
+    <div class="card">
+      <div class="card-title"><span class="icon">📦</span> Material asignado – <span id="tienda-title-2" style="color:var(--text-dark);font-weight:900;"></span></div>
+      <div class="material-section" id="material-list"></div>
+    </div>
+    <button class="btn-primary" onclick="goToPage(3)">Ver punto de recolección →</button>
+    <button class="btn-secondary" onclick="goToPage(1)">← Cambiar tienda</button>
+  </div>
+
+  <!-- PAGE 3 -->
+  <div class="page" id="page3">
+    <div class="card">
+      <div class="card-title"><span class="icon">📍</span> Punto de recolección asignado</div>
+      <p class="card-desc">El punto de recolección es asignado por Pasión Por El Cliente. A continuación se muestra cómo recibirás tu material.</p>
+      <div id="pickup-display"></div>
+      <div class="notice" style="margin-top:16px;" id="pickup-notice"></div>
+    </div>
+    <button class="btn-primary" onclick="goToPage(4)">Continuar a confirmación →</button>
+    <button class="btn-secondary" onclick="goToPage(2)">← Regresar</button>
+  </div>
+
+  <!-- PAGE 4 -->
+  <div class="page" id="page4">
+    <div class="card">
+      <div class="card-title"><span class="icon">✅</span> Confirmar enterado</div>
+      <p class="card-desc">Completa tus datos y confirma que has revisado el listado de material asignado a tu tienda.</p>
+      <div class="confirm-info" id="confirm-summary"></div>
+      <div class="field-group">
+        <label class="field-label">Nombre del guía*</label>
+        <input class="field-input" type="text" id="gerente-nombre" placeholder="Nombre completo" oninput="checkConfirm()">
+      </div>
+      <div class="field-group">
+        <label class="field-label">Teléfono / WhatsApp *</label>
+        <input class="field-input" type="tel" id="gerente-tel" placeholder="833 000 0000" oninput="checkConfirm()">
+      </div>
+      <div class="field-group">
+        <label class="field-label">Comentarios <span style="color:var(--text-light);font-weight:400;">(opcional)</span></label>
+        <textarea class="field-input" id="gerente-nota" placeholder="¿Alguna duda sobre el material o el punto de recolección?"></textarea>
+      </div>
+      <div class="checkbox-confirm" onclick="toggleCheck()">
+        <input type="checkbox" id="check-confirm" onchange="checkConfirm()">
+        <label for="check-confirm">Confirmo que he revisado el listado de material asignado a mi tienda y quedo enterado(a) de las piezas que recibiré para la campaña <strong>Día del Cono Gratis 2026</strong>.</label>
+      </div>
+      <button class="btn-primary" onclick="submitForm()" id="btn4" disabled>🎉 Confirmar</button>
+      <button class="btn-secondary" onclick="goToPage(3)">← Regresar</button>
+    </div>
+  </div>
+
+  <!-- PAGE 5 -->
+  <div class="page" id="page5">
+    <div class="card">
+      <div class="success-screen">
+        <div class="success-anim">✓</div>
+        <h2>¡Listo, gracias!</h2>
+        <p>Tu confirmación ha sido registrada para la campaña <strong>Día del Cono Gratis 2026</strong>.</p>
+        <div class="success-ref" id="success-ref"></div>
+        <p>Guarda este folio como comprobante. Si tienes dudas, comunícate con Pasión Por El Cliente.</p>
+      </div>
+    </div>
+    <button class="btn-secondary" onclick="resetForm()">Registrar otra tienda</button>
+  </div>
+</div>
+
+<script>
+// ===============================================================
+// CONFIGURACION DE PUNTOS DE RECOLECCION
+// Para reasignar una tienda, cambia 'faja', 'estadio' o 'paqueteria'
+// ===============================================================
+const PICKUP_ASIGNADO = {
+  Hidalgo:    'faja',
+  Universidad:'faja',
+  Madero:     'faja',
+  Norte:      'faja',
+  Laguna:     'estadio',
+  Libertad:   'estadio',
+  Centro:     'estadio',
+  Altamira:   'estadio',
+  'Ejercito': 'estadio',
+  Altama:     'estadio',
+  Victoria:   'paqueteria',
+};
+
+const PICKUP_INFO = {
+  faja: {
+    type: 'faja', icon: '',
+    badge: 'Recoleccion en Oficinas',
+    name: 'Oficinas Faja de Oro',
+    detail: 'Av. Faja de Oro 401, local 13 y 14, Col. Petrolera, Tampico, Tam. CP 89110<br><em style="font-size:11px;">Plaza Faja de Oro 401, frente al parque de La Petrolera</em>',
+    notice: ' <strong>Horario:</strong> Lunes a viernes de 9:00 a 14:30 y de 15:30 a 18:00 hrs.',
+  },
+  estadio: {
+    type: 'estadio', icon: '',
+    badge: 'Recoleccion en Oficinas',
+    name: 'Oficinas Estadio',
+    detail: 'Calle Estadio 203, Col. Petrolera, Tampico, Tam. CP 89110<br><em style="font-size:11px;">A un lado del Deportivo Espanol</em>',
+    notice: ' <strong>Horario:</strong> Lunes a viernes de 9:00 a 14:30 y de 15:30 a 18:00 hrs.',
+  },
+  paqueteria: {
+    type: 'paqueteria', icon: '',
+    badge: 'Envio por Paqueteria',
+    name: 'Recibes en tienda por paqueteria',
+    detail: 'El material sera enviado directamente a tu unidad.',
+    notice: ' Mantente pendiente del numero de guia que te sera enviado por WhatsApp. Verifica que alguien este disponible para recibir el paquete.',
+  },
+};
+
+// ===============================================================
+// MATERIAL POR TIENDA
+// Campos: stickers, props, cupones, banderines, marcoFotos
+// Para editar cantidades: cambia solo el numero
+// Para marcar como enviado: agrega la tienda en ENVIADOS abajo
+// ===============================================================
+const MATERIAL = {
+  Hidalgo:    { stickers:150, props:2, cupones:1000, banderines:3, marcoFotos:1 },
+  Universidad:{ stickers:200, props:2, cupones:1000, banderines:3, marcoFotos:1 },
+  Madero:     { stickers:200, props:2, cupones:1000, banderines:2, marcoFotos:1 },
+  Altamira:   { stickers:150, props:2, cupones:1000, banderines:2, marcoFotos:1 },
+  Victoria:   { stickers:200, props:2, cupones:1000, banderines:3, marcoFotos:1 },
+  'Ejercito': { stickers:100, props:2, cupones:1000, banderines:2 },
+  Altama:     { stickers:150, props:2, cupones:500,  banderines:1 },
+  Libertad:   { stickers:150, props:2, cupones:1000, banderines:2 },
+  Norte:      { stickers:200, props:2, cupones:1000, banderines:3, marcoFotos:1 },
+  Laguna:     { stickers:150, props:2, cupones:1000, banderines:2 },
+  Centro:     { stickers:150, props:2, cupones:500,  banderines:1 },
+};
+
+// Piezas ya enviadas por tienda (se muestran con [OK])
+const ENVIADOS = {
+  Victoria: ['stickers', 'props', 'cupones'],
+};
+
+const LABELS = {
+  stickers:   { icon:'', name:'Stickers Dia del Cono Gratis',  cat:'Material', det:'Stickers promocionales de Dia del Cono Gratis'},
+  props:      { icon:'', name:'Props Dia del Cono Gratis',     cat:'Material', det:'Juego de props para foto / decoracion' },
+  cupones:    { icon:'', name:'Cupones de Recompra Dia del Cono Gratis',           cat:'Impresos', det:'Blizzard Mini en compra de cualquier pastel' },
+  banderines: { icon:'', name:'Banderines Dia del Cono Gratis',cat:'Material', det:'Banderin decorativo de Dia del Cono Gratis' },
+  marcoFotos: { icon:'', name:'Marco de Fotos Dia del Cono Gratis',                cat:'Material', det:'Marco decorativo del Dia del Cono Gratis' },
+};
+
+// ===============================================================
+// INTEGRACION GOOGLE FORMS
+//
+// Pasos para configurar:
+// 1. Crea un Google Form con estos 7 campos (Respuesta corta):
+//      Tienda | Gerente | Telefono | Punto de recoleccion |
+//      Folio  | Material (resumen) | Comentarios
+//
+// 2. En el Form: menu ... -> "Obtener link de relleno previo"
+//    Llena un ejemplo en cada campo y copia la URL generada.
+//
+// 3. En esa URL veras los "entry.XXXXXXXXX" de cada campo.
+//    Pegalos en FORM_ENTRIES abajo.
+//
+// 4. Copia el ID de tu Form desde su URL:
+//    https://docs.google.com/forms/d/[FORM_ID]/edit
+//    y pegalo en FORM_ID.
+//
+// 5. Las respuestas llegaran automaticamente a tu hoja de Sheets.
+// ===============================================================
+const FORM_ID = '1j41cXSZdeNBztbM0BERqmTK8qCczLnP8o0Kqgh1Ch3I';
+const FORM_ENTRIES = {
+  tienda:     'entry.110270267',
+  gerente:    'entry.793876187',
+  telefono:   'entry.551281900',
+  pickup:     'entry.264131174',
+  folio:      'entry.716556736',
+  material:   'entry.1658032688',
+  comentarios:'entry.1136106236',
+};
+
+// -- ESTADO ----------------------------------------------------
+let selectedTienda = null;
+
+function selectTienda(el, name) {
+  document.querySelectorAll('.tienda-btn').forEach(b => b.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedTienda = name;
+  document.getElementById('btn1').disabled = false;
+}
+
+function toggleCheck() {
+  const cb = document.getElementById('check-confirm');
+  cb.checked = !cb.checked;
+  checkConfirm();
+}
+
+function checkConfirm() {
+  const ok = document.getElementById('gerente-nombre').value.trim() &&
+             document.getElementById('gerente-tel').value.trim() &&
+             document.getElementById('check-confirm').checked;
+  document.getElementById('btn4').disabled = !ok;
+}
+
+function getPickup(tienda) {
+  return PICKUP_INFO[PICKUP_ASIGNADO[tienda]];
+}
+
+function buildMaterialHTML(tienda) {
+  const mat = MATERIAL[tienda];
+  if (!mat) return '';
+  const sent = ENVIADOS[tienda] || [];
+  const cats = {};
+  for (const [key, qty] of Object.entries(mat)) {
+    const l = LABELS[key]; if (!l) continue;
+    if (!cats[l.cat]) cats[l.cat] = [];
+    cats[l.cat].push({ ...l, qty, isSent: sent.includes(key) });
+  }
+  let html = '';
+  for (const [cat, items] of Object.entries(cats)) {
+    html += `<div class="mat-category">${cat}</div>`;
+    for (const item of items) {
+      const sentBadge = item.isSent
+        ? `<span style="display:inline-block;background:#E8F5E9;color:#2E7D32;font-size:11px;font-weight:700;padding:2px 10px;border-radius:50px;margin-left:8px;border:1px solid #A5D6A7;">[OK] Ya enviado</span>`
+        : '';
+      html += `<div class="mat-row" style="${item.isSent ? 'border-color:#A5D6A7;background:#F9FFF9;' : ''}">
+        <div>
+          <div class="mat-name"><span class="mat-icon">${item.icon}</span>${item.name}${sentBadge}</div>
+          <div class="mat-detail">${item.det}</div>
+        </div>
+        <div class="mat-qty ${item.qty >= 1000 ? 'qty-many' : ''}" style="${item.isSent ? "background:#2E7D32;" : ""}">${item.qty >= 1000 ? item.qty.toLocaleString() : item.qty}</div>
+      </div>`;
+    }
+  }
+  return html;
+}
+
+function buildPickupHTML(tienda) {
+  const p = getPickup(tienda);
+  return `<div class="pickup-box type-${p.type}">
+    <div class="pb-icon">${p.icon}</div>
+    <div>
+      <div class="pb-badge">${p.badge}</div>
+      <div class="pb-name">${p.name}</div>
+      <div class="pb-detail">${p.detail}</div>
+    </div>
+  </div>`;
+}
+
+function buildConfirmSummary() {
+  const p = getPickup(selectedTienda);
+  const mat = MATERIAL[selectedTienda];
+  const sent = ENVIADOS[selectedTienda] || [];
+  const pieces = Object.entries(mat).map(([k,v]) => {
+    const l=LABELS[k];
+    const tag = sent.includes(k) ? ' (enviado)' : '';
+    return l ? `${l.name}: <strong>${v.toLocaleString()}${tag}</strong>` : '';
+  }).filter(Boolean).join(' &nbsp;.&nbsp; ');
+  return `
+    <div class="ci-row"><span class="ci-label">Tienda</span><span class="ci-value">${selectedTienda}</span></div>
+    <div class="ci-row"><span class="ci-label">Campana</span><span class="ci-value">Dia del Cono Gratis 2026 - 19 Mar</span></div>
+    <div class="ci-row"><span class="ci-label">Punto de recoleccion</span><span class="ci-value">${p.name}</span></div>
+    <div class="ci-row"><span class="ci-label">Resumen de material</span><span class="ci-value" style="font-size:12px;font-weight:600;">${pieces}</span></div>`;
+}
+
+function goToPage(n) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(`page${n}`).classList.add('active');
+  updateSteps(n);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (n === 2) {
+    document.getElementById('tienda-name-mat').textContent = selectedTienda;
+    document.getElementById('tienda-title-2').textContent = selectedTienda;
+    document.getElementById('material-list').innerHTML = buildMaterialHTML(selectedTienda);
+  }
+  if (n === 3) {
+    document.getElementById('pickup-display').innerHTML = buildPickupHTML(selectedTienda);
+    document.getElementById('pickup-notice').innerHTML = getPickup(selectedTienda).notice;
+  }
+  if (n === 4) {
+    document.getElementById('confirm-summary').innerHTML = buildConfirmSummary();
+    checkConfirm();
+  }
+}
+
+function updateSteps(current) {
+  for (let i = 1; i <= 4; i++) {
+    const el = document.getElementById(`step${i}`);
+    el.classList.remove('active','done','pending');
+    if      (i < current)  { el.classList.add('done');    el.querySelector('.step-num').textContent = '\u2713'; }
+    else if (i === current) { el.classList.add('active');  el.querySelector('.step-num').textContent = i; }
+    else                    { el.classList.add('pending'); el.querySelector('.step-num').textContent = i; }
+    if (i < 4) document.getElementById(`line${i}`).classList.toggle('done', i < current);
+  }
+}
+
+function submitToGoogleForms(data) {
+  // Solo envia si FORM_ID esta configurado
+  if (FORM_ID === 'TU_FORM_ID_AQUI') return;
+  const base = `https://docs.google.com/forms/d/${FORM_ID}/formResponse`;
+  const params = new URLSearchParams({
+    [FORM_ENTRIES.tienda]:     data.tienda,
+    [FORM_ENTRIES.gerente]:    data.gerente,
+    [FORM_ENTRIES.telefono]:   data.telefono,
+    [FORM_ENTRIES.pickup]:     data.pickup,
+    [FORM_ENTRIES.folio]:      data.folio,
+    [FORM_ENTRIES.material]:   data.material,
+    [FORM_ENTRIES.comentarios]:data.comentarios,
+  });
+  const iframe = document.createElement('iframe');
+  iframe.style.display = 'none';
+  iframe.name = 'gf_iframe';
+  document.body.appendChild(iframe);
+  const form = document.createElement('form');
+  form.method = 'POST'; form.action = base; form.target = 'gf_iframe';
+  params.forEach((val, key) => {
+    const input = document.createElement('input');
+    input.type = 'hidden'; input.name = key; input.value = val;
+    form.appendChild(input);
+  });
+  document.body.appendChild(form);
+  form.submit();
+  setTimeout(() => { document.body.removeChild(iframe); document.body.removeChild(form); }, 4000);
+}
+
+function submitForm() {
+  const nombre = document.getElementById('gerente-nombre').value.trim();
+  const tel    = document.getElementById('gerente-tel').value.trim();
+  const nota   = document.getElementById('gerente-nota').value.trim();
+  const p      = getPickup(selectedTienda);
+  const folio  = 'DQC26-' + selectedTienda.replace(/[^A-Za-z]/g,'').toUpperCase().slice(0,3) + '-' + Date.now().toString().slice(-6);
+  const now    = new Date().toLocaleString('es-MX', { dateStyle:'long', timeStyle:'short' });
+  const mat    = MATERIAL[selectedTienda];
+  const matResumen = Object.entries(mat).map(([k,v]) => { const l=LABELS[k]; return l ? `${l.name}: ${v}` : ''; }).filter(Boolean).join(' | ');
+
+  submitToGoogleForms({ tienda: selectedTienda, gerente: nombre, telefono: tel, pickup: p.name, folio, material: matResumen, comentarios: nota });
+
+  document.getElementById('success-ref').innerHTML =
+    ` Folio: <strong>${folio}</strong><br>
+      Tienda: <strong>${selectedTienda}</strong> &nbsp;.&nbsp; Gerente: <strong>${nombre}</strong><br>
+      Recoleccion: <strong>${p.name}</strong><br>
+      Registrado: ${now}`;
+
+  goToPage(5);
+  updateSteps(5);
+}
+
+function resetForm() {
+  selectedTienda = null;
+  document.querySelectorAll('.tienda-btn').forEach(b => b.classList.remove('selected'));
+  ['gerente-nombre','gerente-tel','gerente-nota'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('check-confirm').checked = false;
+  document.getElementById('btn1').disabled = true;
+  goToPage(1);
+}
+</script>
+</body>
+</html>
