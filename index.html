@@ -94,6 +94,26 @@
   .tienda-btn:hover { border-color: var(--dq-purple); background: var(--dq-purple-light); }
   .tienda-btn.selected { border-color: var(--dq-purple); background: var(--dq-purple); color: white; box-shadow: 0 4px 14px rgba(212,36,106,0.3); transform: translateY(-1px); }
   .tienda-btn .store-icon { font-size: 22px; display: block; margin-bottom: 6px; }
+  .tienda-btn.confirmada { border-color: #00A36C; background: #f0fdf4; position: relative; }
+  .tienda-btn.confirmada::after { content: '✅'; position: absolute; top: 5px; right: 7px; font-size: 12px; }
+
+  /* Panel de confirmados */
+  .confirm-panel { margin-top: 20px; border-radius: 20px; overflow: hidden; border: 1px solid var(--border); box-shadow: var(--shadow); animation: fadeUp 0.4s ease both; }
+  .confirm-panel-header { background: linear-gradient(135deg, #1a0a12 0%, #3d1226 100%); padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; }
+  .confirm-panel-title { font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 14px; color: white; letter-spacing: .5px; display: flex; align-items: center; gap: 8px; }
+  .confirm-panel-badge { background: var(--dq-purple); color: white; font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 11px; padding: 2px 10px; border-radius: 50px; }
+  .confirm-cols { display: grid; grid-template-columns: 1fr 1fr; }
+  .confirm-col { padding: 16px; background: var(--card-bg); }
+  .confirm-col:first-child { border-right: 1px solid var(--border); }
+  .confirm-col-title { font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
+  .confirm-col-title.done { color: #00A36C; }
+  .confirm-col-title.pending { color: #e67e22; }
+  .confirm-store-tag { display: inline-flex; align-items: center; gap: 5px; font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 12px; padding: 4px 10px; border-radius: 50px; margin: 3px 2px; }
+  .confirm-store-tag.done { background: #e8f5e9; color: #2e7d32; border: 1px solid #a5d6a7; }
+  .confirm-store-tag.pending { background: #fff3e0; color: #e65100; border: 1px solid #ffcc80; }
+  .confirm-progress-bar { height: 6px; background: #f0d6e4; overflow: hidden; }
+  .confirm-progress-fill { height: 100%; background: linear-gradient(90deg, #00A36C, #34d399); transition: width 0.6s ease; }
+  @media (max-width: 480px) { .confirm-cols { grid-template-columns: 1fr; } .confirm-col:first-child { border-right: none; border-bottom: 1px solid var(--border); } }
 
   .material-section { margin-top: 4px; }
   .mat-category { display: flex; align-items: center; gap: 8px; font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: var(--text-light); margin: 20px 0 10px; }
@@ -211,7 +231,26 @@
       </div>
     </div>
     <button class="btn-primary" onclick="goToPage(2)" id="btn1" disabled="">Ver mi material asignado →</button>
-  </div>
+
+    <!-- Panel de confirmados -->
+    <div class="confirm-panel" id="confirm-panel">
+      <div class="confirm-panel-header">
+        <div class="confirm-panel-title">📊 Estado de confirmaciones <span id="sheet-sync-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#666;margin-left:4px;vertical-align:middle;" title="Sincronizando..."></span></div>
+        <div class="confirm-panel-badge" id="confirm-panel-count">— / 11</div>
+      </div>
+      <div class="confirm-progress-bar"><div class="confirm-progress-fill" id="confirm-progress-fill" style="width:0%"></div></div>
+      <div class="confirm-cols">
+        <div class="confirm-col">
+          <div class="confirm-col-title done">✅ Ya confirmaron</div>
+          <div id="list-confirmadas" style="min-height:24px;"></div>
+        </div>
+        <div class="confirm-col">
+          <div class="confirm-col-title pending">⏳ Faltan por confirmar</div>
+          <div id="list-pendientes"></div>
+        </div>
+      </div>
+    </div>
+  </div><!-- /page1 -->
 
   <!-- PAGE 2 -->
   <div class="page" id="page2">
@@ -257,6 +296,10 @@
       <div class="checkbox-confirm">
         <input type="checkbox" id="check-confirm" onchange="checkConfirm()">
         <label for="check-confirm">Confirmo que he revisado el listado de material asignado a mi tienda y quedo enterado(a) de las piezas que recibiré para la campaña <strong>Día del Cono Gratis 2026</strong>.</label>
+      </div>
+      <div class="checkbox-confirm" id="check-recibio-wrap" style="background:#e8f5e9;border-color:#00A36C;display:none;">
+        <input type="checkbox" id="check-recibio" onchange="checkConfirm()">
+        <label for="check-recibio">✅ <strong>Ya recibí el material físicamente</strong> en mi tienda y confirmo que está completo.</label>
       </div>
       <button class="btn-primary" onclick="submitForm()" id="btn4" disabled="">🎉 Confirmar</button>
       <button class="btn-secondary" onclick="goToPage(3)">← Regresar</button>
@@ -400,14 +443,98 @@ const FORM_ENTRIES = {
   folio:      'entry.716556736',
   material:   'entry.1658032688',
   comentarios:'entry.1136106236',
+  recibieron: 'entry.1020936819',
 };
 
-// -- ESTADO ----------------------------------------------------
+// -- CONFIRMADOS desde Google Sheets ---------------------------
+const ALL_TIENDAS = ['Hidalgo','Universidad','Madero','Altamira','Victoria','Ejercito','Altama','Libertad','Norte','Laguna','Centro'];
+const TIENDA_LABELS = { Ejercito: 'Ejército' };
+
+const SHEET_ID  = '1OwtjDJm_dhaypLd5gMDRqzT8pboljZIgONYE91ydBp8';
+const SHEET_GID = '425703374';
+const COL_TIENDA = 2; // columna B — ajusta si la columna Tienda es diferente
+
+let _cachedConf = [];
+let _sheetPolling = null;
+
+async function fetchConfirmadosFromSheet() {
+  try {
+    const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv&gid=${SHEET_GID}`;
+    const res  = await fetch(url);
+    if (!res.ok) throw new Error('Sheet no accesible');
+    const csv  = await res.text();
+    const allRows = csv.trim().split('\n');
+    // Auto-detect column index from header row
+    const parseRow = r => (r.match(/(".*?"|[^",\r]+)/g) || []).map(c => c.replace(/^"|"$/g,'').trim());
+    const headers = parseRow(allRows[0]);
+    const colIdx = headers.findIndex(h => h.toLowerCase().includes('tienda'));
+    const useCol = colIdx >= 0 ? colIdx : (COL_TIENDA - 1);
+    const colRecibieron = headers.findIndex(h => h.toLowerCase().includes('recibieron') || h.toLowerCase().includes('recib'));
+    const seen = new Set();
+    allRows.slice(1).forEach(row => {
+      if (!row.trim()) return;
+      const cols = parseRow(row);
+      // Only count if "Recibieron" column has a value
+      if (colRecibieron >= 0 && !(cols[colRecibieron] || '').trim()) return;
+      const raw  = (cols[useCol] || '').trim();
+      const normalized = ALL_TIENDAS.find(t =>
+        t.toLowerCase() === raw.toLowerCase() ||
+        (TIENDA_LABELS[t] || '').toLowerCase() === raw.toLowerCase()
+      );
+      if (normalized) seen.add(normalized);
+    });
+    _cachedConf = [...seen];
+    const dot = document.getElementById('sheet-sync-dot');
+    if (dot) { dot.style.background = '#00A36C'; dot.title = 'Sincronizado con Google Sheets'; }
+  } catch(e) {
+    console.warn('No se pudo leer el Sheet:', e.message);
+    const dot = document.getElementById('sheet-sync-dot');
+    if (dot) { dot.style.background = '#e74c3c'; dot.title = 'Error al sincronizar'; }
+  }
+  renderConfirmPanel();
+}
+
+function startSheetPolling(intervalMs = 30000) {
+  fetchConfirmadosFromSheet();
+  if (_sheetPolling) clearInterval(_sheetPolling);
+  _sheetPolling = setInterval(fetchConfirmadosFromSheet, intervalMs);
+}
+
+function renderConfirmPanel() {
+  const conf  = _cachedConf;
+  const total = ALL_TIENDAS.length;
+  const pct   = Math.round((conf.length / total) * 100);
+
+  document.getElementById('confirm-panel-count').textContent = conf.length + ' / ' + total;
+  document.getElementById('confirm-progress-fill').style.width = pct + '%';
+
+  const confirmed = ALL_TIENDAS.filter(t =>  conf.includes(t));
+  const pending   = ALL_TIENDAS.filter(t => !conf.includes(t));
+
+  document.getElementById('list-confirmadas').innerHTML = confirmed.length
+    ? confirmed.map(t => '<span class="confirm-store-tag done">✅ ' + (TIENDA_LABELS[t] || t) + '</span>').join('')
+    : '<span style="font-size:12px;color:var(--text-light);">Ninguna aún</span>';
+
+  document.getElementById('list-pendientes').innerHTML = pending.length
+    ? pending.map(t => '<span class="confirm-store-tag pending">🍦 ' + (TIENDA_LABELS[t] || t) + '</span>').join('')
+    : '<span style="font-size:12px;color:#00A36C;font-weight:700;">¡Todas confirmadas! 🎉</span>';
+
+  document.querySelectorAll('.tienda-btn').forEach(btn => {
+    const m = btn.getAttribute('onclick').match(/'([^']+)'\)/);
+    const name = m ? m[1] : null;
+    if (name) btn.classList.toggle('confirmada', conf.includes(name));
+  });
+}
+
+
+
 let selectedTienda = null;
+document.addEventListener('DOMContentLoaded', startSheetPolling);
 
 function selectTienda(el, name) {
+  const btn = el.closest('.tienda-btn') || el;
   document.querySelectorAll('.tienda-btn').forEach(b => b.classList.remove('selected'));
-  el.classList.add('selected');
+  btn.classList.add('selected');
   selectedTienda = name;
   document.getElementById('btn1').disabled = false;
 }
@@ -419,10 +546,13 @@ function toggleCheck() {
 }
 
 function checkConfirm() {
-  const ok = document.getElementById('gerente-nombre').value.trim() &&
-             document.getElementById('gerente-tel').value.trim() &&
-             document.getElementById('check-confirm').checked;
-  document.getElementById('btn4').disabled = !ok;
+  const nombreOk = document.getElementById('gerente-nombre').value.trim();
+  const telOk    = document.getElementById('gerente-tel').value.trim();
+  const cbOk     = document.getElementById('check-confirm').checked;
+  // Show "ya recibí" checkbox only after the first checkbox is checked
+  const wrap = document.getElementById('check-recibio-wrap');
+  if (wrap) wrap.style.display = cbOk ? 'flex' : 'none';
+  document.getElementById('btn4').disabled = !(nombreOk && telOk && cbOk);
 }
 
 function getPickup(tienda) {
@@ -451,7 +581,7 @@ function buildMaterialHTML(tienda) {
           <div class="mat-name"><span class="mat-icon">${item.icon}</span>${item.name}${sentBadge}</div>
           <div class="mat-detail">${item.det}</div>
         </div>
-        <div class="mat-qty ${item.qty >= 1000 ? 'qty-many' : ''}" style="${item.isSent ? "background:#2E7D32;" : ""}">${item.qty >= 1000 ? item.qty.toLocaleString() : item.qty}</div>
+                <div class="mat-qty ${item.qty >= 1000 ? 'qty-many' : ''}" style="${item.isSent ? 'background:#2E7D32;' : ''}">${item.qty >= 1000 ? item.qty.toLocaleString() : item.qty}</div>
       </div>`;
     }
   }
@@ -491,6 +621,7 @@ function goToPage(n) {
   document.getElementById(`page${n}`).classList.add('active');
   updateSteps(n);
   window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (n === 1) { fetchConfirmadosFromSheet(); }
   if (n === 2) {
     document.getElementById('tienda-name-mat').textContent = selectedTienda;
     document.getElementById('tienda-title-2').textContent = selectedTienda;
@@ -529,6 +660,7 @@ function submitToGoogleForms(data) {
     [FORM_ENTRIES.folio]:      data.folio,
     [FORM_ENTRIES.material]:   data.material,
     [FORM_ENTRIES.comentarios]:data.comentarios,
+    [FORM_ENTRIES.recibieron]: data.recibieron,
   });
   const iframe = document.createElement('iframe');
   iframe.style.display = 'none';
@@ -556,7 +688,9 @@ function submitForm() {
   const mat    = MATERIAL[selectedTienda];
   const matResumen = Object.entries(mat).map(([k,v]) => { const l=LABELS[k]; return l ? `${l.name}: ${v}` : ''; }).filter(Boolean).join(' | ');
 
-  submitToGoogleForms({ tienda: selectedTienda, gerente: nombre, telefono: tel, pickup: p.name, folio, material: matResumen, comentarios: nota });
+  const recibio = document.getElementById('check-recibio').checked ? 'Ya recibí el material físicamente' : '';
+  submitToGoogleForms({ tienda: selectedTienda, gerente: nombre, telefono: tel, pickup: p.name, folio, material: matResumen, comentarios: nota, recibieron: recibio });
+
 
   document.getElementById('success-ref').innerHTML =
     `📋 Folio: <strong>${folio}</strong><br>
