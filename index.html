@@ -459,24 +459,26 @@ let _sheetPolling = null;
 
 async function fetchConfirmadosFromSheet() {
   try {
-    const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv&gid=${SHEET_GID}`;
+    // gviz/tq endpoint respeta CORS y no requiere API key en Sheets públicos
+    const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&gid=${SHEET_GID}`;
     const res  = await fetch(url);
     if (!res.ok) throw new Error('Sheet no accesible');
-    const csv  = await res.text();
-    const allRows = csv.trim().split('\n');
-    // Auto-detect column index from header row
-    const parseRow = r => (r.match(/(".*?"|[^",\r]+)/g) || []).map(c => c.replace(/^"|"$/g,'').trim());
-    const headers = parseRow(allRows[0]);
-    const colIdx = headers.findIndex(h => h.toLowerCase().includes('tienda'));
-    const useCol = colIdx >= 0 ? colIdx : (COL_TIENDA - 1);
-    const colRecibieron = headers.findIndex(h => h.toLowerCase().includes('recibieron') || h.toLowerCase().includes('recib'));
+    const text = await res.text();
+    // Google wraps the JSON in /*O_o*/\ngoogle.visualization.Query.setResponse(...)
+    const json = JSON.parse(text.match(/google\.visualization\.Query\.setResponse\((.+)\)/s)[1]);
+    const cols = json.table.cols.map(c => (c.label || '').toLowerCase());
+    const colIdx       = cols.findIndex(h => h.includes('tienda'));
+    const useCol       = colIdx >= 0 ? colIdx : (COL_TIENDA - 1);
+    const colRecibieron = cols.findIndex(h => h.includes('recibieron') || h.includes('recib'));
     const seen = new Set();
-    allRows.slice(1).forEach(row => {
-      if (!row.trim()) return;
-      const cols = parseRow(row);
+    (json.table.rows || []).forEach(row => {
+      if (!row || !row.c) return;
       // Only count if "Recibieron" column has a value
-      if (colRecibieron >= 0 && !(cols[colRecibieron] || '').trim()) return;
-      const raw  = (cols[useCol] || '').trim();
+      if (colRecibieron >= 0) {
+        const recVal = (row.c[colRecibieron] && row.c[colRecibieron].v) ? String(row.c[colRecibieron].v).trim() : '';
+        if (!recVal) return;
+      }
+      const raw = (row.c[useCol] && row.c[useCol].v) ? String(row.c[useCol].v).trim() : '';
       const normalized = ALL_TIENDAS.find(t =>
         t.toLowerCase() === raw.toLowerCase() ||
         (TIENDA_LABELS[t] || '').toLowerCase() === raw.toLowerCase()
